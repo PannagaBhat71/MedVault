@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedVault - Log In</title>
+</head>
+<body>
+    <h1>Log In to MedVault</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Log In</button>
+    </form>
+    <p>New to MedVault? <a href="{% url 'signup' %}">Create an account</a></p>
+</body>
+</html>
