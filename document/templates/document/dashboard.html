@@ -6,7 +6,63 @@
 </head>
 <body>
     <h1>Welcome to MedVault, {{ request.user.username }}!</h1>
-    <p>Your patient record locker is protected behind login.</p>
+
+    <section>
+        <h2>Patient Profile</h2>
+        {% if profile %}
+            <p><strong>Name:</strong> {{ profile.full_name }} | <strong>Age:</strong> {{ profile.age }} | <strong>Blood Group:</strong> {{ profile.blood_group }}</p>
+            <a href="{% url 'profile' %}">Edit Profile</a>
+        {% else %}
+            <p>No patient profile yet. <a href="{% url 'profile' %}">Create Profile</a></p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <p><a href="{% url 'upload_document' %}">+ Upload Medical Document</a></p>
+
+    <section>
+        <h2>Current Records</h2>
+        {% if current_docs %}
+            <ul>
+                {% for doc in current_docs %}
+                    <li>
+                        <strong>{{ doc.title }}</strong> ({{ doc.get_category_display }} &mdash; {{ doc.document_date }})
+                        <a href="{{ doc.file.url }}" target="_blank">View File</a>
+                        <form method="post" action="{% url 'toggle_document_status' doc.pk %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit">Mark Outdated</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No current documents.</p>
+        {% endif %}
+    </section>
+
+    <section>
+        <h2>Outdated Records (History)</h2>
+        {% if outdated_docs %}
+            <ul>
+                {% for doc in outdated_docs %}
+                    <li>
+                        <strong>{{ doc.title }}</strong> ({{ doc.get_category_display }} &mdash; {{ doc.document_date }})
+                        <a href="{{ doc.file.url }}" target="_blank">View File</a>
+                        <form method="post" action="{% url 'toggle_document_status' doc.pk %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit">Mark Current</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No outdated documents.</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
     <form method="post" action="{% url 'logout' %}">
         {% csrf_token %}
         <button type="submit">Log Out</button>

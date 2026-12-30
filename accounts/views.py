@@ -1,6 +1,9 @@
 from django.shortcuts import render,redirect
 from django.contrib.auth import login,logout
 from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
+from django.contrib.auth.decorators import login_required
+from .forms import PatientProfileForm
+from .models import PatientProfile
 # Create your views here.
 
 def signup_view(request):
@@ -41,3 +44,19 @@ def logout_view(request):
 
     return redirect('login')
 
+
+@login_required
+def profile_view(request):
+    profile = PatientProfile.objects.filter(user=request.user).first()
+
+    if request.method == 'POST':
+        form = PatientProfileForm(request.POST, instance=profile)
+        if form.is_valid():
+            prof = form.save(commit=False)
+            prof.user = request.user
+            prof.save()
+            return redirect('dashboard')
+    else:
+        form = PatientProfileForm(instance=profile)
+
+    return render(request, 'accounts/profile.html', {'form': form})
