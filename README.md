@@ -16,15 +16,22 @@ MedVault solves this by providing a two-app Django web application (`accounts` a
 
 ---
 
+## Target Users
+
+- **Patients:** Individuals who want one private, organized locker for their prescriptions, lab reports, discharge notes, and scans—ready to pull up before any doctor visit.
+- **Caregivers & Family Members:** People managing medical records for children or elderly parents who need a clear way to separate current prescriptions from outdated ones.
+- **Clinic / System Reviewers:** Administrators who need to inspect or organize uploaded records via the built-in admin panel without altering original patient files.
+
+---
+
 ## Key Features
 
-- **Authentication & Access Gating:** Sign up, log in, and CSRF-protected `POST` logout, with all locker routes protected by `@login_required`.
-- **Patient Profile Management:** Create and update patient details (`full_name`, `age` validated between `1–130`, and `blood_group`).
-- **Validated Medical Document Uploads:** Upload `.pdf`, `.png`, `.jpg`, or `.jpeg` files (up to 5 MB) categorized as *Prescription*, *Lab Report*, *Discharge Note*, *Scan*, or *Other*.
-- **Current vs. Outdated Tracking:** Toggle any record between **Current** and **Outdated** without deleting the underlying file or history.
-- **Dashboard Search & Filtering:** Filter records by title, category, status (*Current* / *Outdated*), and date order, with live vault statistics.
-- **Per-User Ownership Security:** Every dashboard query, status toggle, and file download (`FileResponse`) is scoped to `owner=request.user`, returning `404` if another user attempts access.
-- **Django Admin Triage:** Custom `ModelAdmin` views with search and filters for `PatientProfile` and `MedicalDocument`.
+- **Private Patient Accounts:** Sign up and log in to a personal locker so your medical files stay private and inaccessible to anyone else.
+- **Patient Profile Card:** Store and update essential patient details—full name, age, and blood group—right from your dashboard and profile page.
+- **Categorized Document Uploads:** Upload medical files (`.pdf`, `.png`, `.jpg`, `.jpeg` up to 5 MB) with a title, document date, optional notes, and category (*Prescription*, *Lab Report*, *Discharge Note*, *Scan*, or *Other*).
+- **Current vs. Outdated Tracking:** Mark older prescriptions or superseded lab reports as **Outdated** with one click—keeping your active records clear while preserving every original file and its history.
+- **Instant Search, Filtering & Vault Stats:** See total, current, outdated, and format counts at a glance, and quickly search or filter documents by status and date.
+- **One-Click View & Download:** Open or download your stored medical records directly from the dashboard whenever you need them for an appointment.
 
 ---
 
@@ -124,20 +131,10 @@ python manage.py test
 
 ---
 
-## UI Screenshots
-
-### Landing Page
-![MedVault Landing Page](design/landing/screen.png)
-
-### Login & Sign Up
-![MedVault Login](design/login/screen.png)
-![MedVault Sign Up](design/signup/screen.png)
+## UI Screenshot
 
 ### Patient Dashboard
 ![MedVault Patient Dashboard](design/dashboard/screen.png)
-
-### Patient Profile
-![MedVault Patient Profile](design/profile/screen.png)
 
 ---
 
