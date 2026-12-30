@@ -1,23 +1,23 @@
-from django.shortcuts import render,redirect
-from django.contrib.auth import login,logout
-from django.contrib.auth.forms import UserCreationForm,AuthenticationForm
+from django.shortcuts import render, redirect
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
-from .forms import PatientProfileForm
+from .forms import PatientProfileForm, SignUpForm
 from .models import PatientProfile
-# Create your views here.
+
 
 def signup_view(request):
     if request.user.is_authenticated:
         return redirect('dashboard')
 
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = SignUpForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
             return redirect('dashboard')
     else:
-        form = UserCreationForm()
+        form = SignUpForm()
 
     return render(request, 'accounts/signup.html', {'form': form})
 
@@ -55,8 +55,15 @@ def profile_view(request):
             prof = form.save(commit=False)
             prof.user = request.user
             prof.save()
+            email = request.POST.get('email')
+            if email is not None:
+                request.user.email = email.strip()
+                request.user.save(update_fields=['email'])
             return redirect('dashboard')
     else:
         form = PatientProfileForm(instance=profile)
 
-    return render(request, 'accounts/profile.html', {'form': form})
+    return render(request, 'accounts/profile.html', {
+        'form': form,
+        'profile': profile,
+    })

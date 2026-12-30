@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedVault — Your Health Records. Securely Organized.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#69B9FF',
+        'on-primary': '#001D33',
+        'primary-container': '#003354',
+        'on-primary-container': '#CEE5FF',
+        'secondary': '#AAB8C8',
+        'on-secondary': '#080E19',
+        'surface': '#080E19',
+        'surface-container-low': '#0C1524',
+        'surface-container': '#111E30',
+        'surface-container-high': '#16263D',
+        'surface-container-highest': '#1C304D',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#AAB8C8',
+        'outline': '#718096',
+        'outline-variant': '#1E304A',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#281800',
+        'error': '#F87171',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .neu-card { box-shadow: 0 14px 32px rgba(3, 7, 14, 0.68), inset 0 1px 0 rgba(105, 185, 255, 0.09); }
+    .neu-inset { box-shadow: inset 0 2px 8px rgba(3, 7, 14, 0.78); }
+    .neu-btn-primary { box-shadow: 0 8px 22px rgba(105, 185, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+    .neu-btn-secondary { box-shadow: 0 8px 20px rgba(3, 7, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-beam-primary {
+      position: absolute;
+      top: -18%;
+      left: 50%;
+      width: 1100px;
+      height: 540px;
+      transform: translateX(-50%) rotate(-6deg);
+      background: radial-gradient(ellipse at center, rgba(105, 185, 255, 0.24) 0%, rgba(25, 124, 190, 0.14) 42%, rgba(8, 14, 25, 0) 74%);
+      filter: blur(56px);
+    }
+    .aurora-beam-secondary {
+      position: absolute;
+      top: 12%;
+      right: -10%;
+      width: 720px;
+      height: 440px;
+      background: radial-gradient(ellipse at center, rgba(105, 185, 255, 0.16) 0%, rgba(0, 99, 156, 0.10) 48%, rgba(8, 14, 25, 0) 76%);
+      filter: blur(64px);
+    }
+    .scroll-focus-target {
+      transition: filter 320ms ease-out, opacity 320ms ease-out, transform 320ms ease-out;
+    }
+    body.importance-focused .scroll-dimmable {
+      filter: blur(4px);
+      opacity: 0.42;
+    }
+    body.importance-focused .importance-spotlight {
+      filter: blur(0px);
+      opacity: 1;
+    }
+    @keyframes mv-caret-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typewriter-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      margin-left: 0.14em;
+      vertical-align: -0.08em;
+      background-color: #69B9FF;
+      border-radius: 9999px;
+      animation: mv-caret-blink 0.9s steps(1, end) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      body.importance-focused .scroll-dimmable { filter: none; opacity: 0.75; }
+      .typewriter-caret { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary relative">
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-beam-primary"></div>
+    <div class="aurora-beam-secondary"></div>
+  </div>
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="Landing.html" class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <!-- MedVault Medical Folder-Lock SVG Logo -->
+          <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#111E30" stroke="#1E304A" stroke-width="1.5"></rect>
+            <path d="M10 15C10 13.3431 11.3431 12 13 12H19.1716C19.702 12 20.2107 12.2107 20.5858 12.5858L22.4142 14.4142C22.7893 14.7893 23.298 15 23.8284 15H31C32.6569 15 34 16.3431 34 18V29C34 30.6569 32.6569 32 31 32H13C11.3431 32 10 30.6569 10 29V15Z" fill="#0C1524" stroke="#69B9FF" stroke-width="1.6"></path>
+            <rect x="18" y="21" width="8" height="7" rx="1.8" fill="#69B9FF"></rect>
+            <path d="M20 21V19.5C20 18.3954 20.8954 17.5 22 17.5C23.1046 17.5 24 18.3954 24 19.5V21" stroke="#69B9FF" stroke-width="1.6" stroke-linecap="round"></path>
+            <circle cx="22" cy="24.5" r="1" fill="#080E19"></circle>
+          </svg>
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block leading-tight">MedVault</span>
+            <span class="hidden sm:block text-label-sm text-on-surface-variant">Patient Record Locker</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Primary">
+          <a href="#features" class="text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Features</a>
+          <a href="#workflow" class="text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">How It Works</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../login/Login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="neu-btn-secondary shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary/40">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+          <a href="../signup/SignUp.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="neu-btn-primary shrink-0 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+            <span data-design-text-token="label-lg">Sign Up</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-1">
+      <section id="hero-section" class="scroll-focus-target scroll-dimmable max-w-5xl mx-auto px-gutter-lg py-section lg:py-24 flex flex-col items-center text-center gap-gutter-lg">
+        <div class="inline-flex flex-col items-center gap-gutter-md">
+          <svg width="64" height="64" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#111E30" stroke="#1E304A" stroke-width="1.5"></rect>
+            <path d="M10 15C10 13.3431 11.3431 12 13 12H19.1716C19.702 12 20.2107 12.2107 20.5858 12.5858L22.4142 14.4142C22.7893 14.7893 23.298 15 23.8284 15H31C32.6569 15 34 16.3431 34 18V29C34 30.6569 32.6569 32 31 32H13C11.3431 32 10 30.6569 10 29V15Z" fill="#0C1524" stroke="#69B9FF" stroke-width="1.6"></path>
+            <rect x="18" y="21" width="8" height="7" rx="1.8" fill="#69B9FF"></rect>
+            <path d="M20 21V19.5C20 18.3954 20.8954 17.5 22 17.5C23.1046 17.5 24 18.3954 24 19.5V21" stroke="#69B9FF" stroke-width="1.6" stroke-linecap="round"></path>
+            <circle cx="22" cy="24.5" r="1" fill="#080E19"></circle>
+          </svg>
+          <p class="text-body-md text-primary font-medium">Your Health Records. Securely Organized.</p>
+        </div>
+
+        <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" aria-label="Welcome to MedVault">
+          <span id="typewriter-target" data-text="Welcome to MedVault">Welcome to MedVault</span><span class="typewriter-caret" aria-hidden="true"></span>
+        </h1>
+
+        <p class="text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+          Your Medical Records, All in One Secure Place. Store, organize, and access lab reports, prescriptions, and imaging inside a calm, private digital locker.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+          <a href="../signup/SignUp.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="neu-btn-primary inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Join MedVault</span>
+          </a>
+
+          <a href="../login/Login.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="neu-btn-secondary inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:border-primary/40">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-lg pt-gutter-sm text-label-md text-on-surface-variant">
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">description</span>
+            Supports PDF, PNG, JPG, JPEG
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            Current &amp; Outdated Tracking
+          </span>
+        </div>
+      </section>
+
+      <!-- Importance of MedVault (Spotlight Section on Scroll) -->
+      <section id="importance-section" class="scroll-focus-target importance-spotlight max-w-4xl mx-auto px-gutter-lg py-section border-t border-outline-variant text-center flex flex-col items-center gap-gutter-lg">
+        <span class="font-mono text-mono-sm text-primary bg-primary-container px-gutter-md py-gutter-xs rounded-full border border-primary/30">WHY MEDVAULT MATTERS</span>
+        <h2 class="font-headline text-headline-lg text-on-surface text-balance">
+          The Importance of Keeping Your Medical Records Organized
+        </h2>
+        <p class="text-body-lg text-on-surface max-w-2xl text-pretty">
+          Critical health documents—blood panels, prescriptions, vaccination cards, and scan images—are often scattered across paper folders, clinic portals, and old emails. When an appointment or urgent visit arrives, finding the right record should never slow you down.
+        </p>
+        <p class="text-body-lg text-on-surface-variant max-w-2xl text-pretty">
+          MedVault gives patients and caregivers a single, private locker where every file is clearly labeled, separated into <span class="text-success font-medium">Current</span> and <span class="text-warning font-medium">Outdated</span> records, and ready to preview or download in seconds.
+        </p>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="scroll-focus-target scroll-dimmable max-w-7xl mx-auto px-gutter-lg py-section border-t border-outline-variant">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Built for Calm, Reliable Record Keeping</h2>
+          <p class="text-body-lg text-on-surface-variant">Everything you need to keep your personal and family medical documents tidy, searchable, and ready when appointments come up.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="neu-card h-full rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-primary/30">
+            <div class="w-11 h-11 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Secure Document Storage</h3>
+            <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Keep your PDFs and medical scan images in a private patient account protected behind your login.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="neu-card h-full rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-primary/30">
+            <div class="w-11 h-11 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">preview</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Easy Medical Record Access</h3>
+            <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Preview documents right inside your dashboard or download copies whenever you need them.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="neu-card h-full rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-primary/30">
+            <div class="w-11 h-11 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">manage_search</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Organized Document Management</h3>
+            <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Distinguish Current from Outdated records at a glance, and filter by file type or upload date.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="neu-card h-full rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md transition-transform duration-state-change hover:-translate-y-0.5 hover:border-primary/30">
+            <div class="w-11 h-11 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">badge</span>
+            </div>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Patient-Centred Experience</h3>
+            <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Maintain your personal profile details and navigate a clean dashboard designed for everyday ease.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="workflow" class="scroll-focus-target scroll-dimmable max-w-7xl mx-auto px-gutter-lg pb-section">
+        <div class="neu-card rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <h2 class="font-headline text-headline-md text-on-surface">Ready to organize your health records?</h2>
+            <p class="text-body-md text-on-surface-variant">Create your patient account in moments and start uploading your PDF, PNG, JPG, or JPEG medical documents.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../signup/SignUp.html" class="neu-btn-primary inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+              Join MedVault
+            </a>
+            <a href="../dashboard/PatientDashboard.html" class="neu-btn-secondary inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary/40">
+              Preview Dashboard
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="scroll-focus-target scroll-dimmable border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <svg width="28" height="28" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#111E30" stroke="#1E304A" stroke-width="1.5"></rect>
+            <path d="M10 15C10 13.3431 11.3431 12 13 12H19.1716C19.702 12 20.2107 12.2107 20.5858 12.5858L22.4142 14.4142C22.7893 14.7893 23.298 15 23.8284 15H31C32.6569 15 34 16.3431 34 18V29C34 30.6569 32.6569 32 31 32H13C11.3431 32 10 30.6569 10 29V15Z" fill="#0C1524" stroke="#69B9FF" stroke-width="1.6"></path>
+            <rect x="18" y="21" width="8" height="7" rx="1.8" fill="#69B9FF"></rect>
+            <path d="M20 21V19.5C20 18.3954 20.8954 17.5 22 17.5C23.1046 17.5 24 18.3954 24 19.5V21" stroke="#69B9FF" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-title text-title-md text-on-surface">MedVault</span>
+          <span class="text-label-md text-outline">Your Health Records. Securely Organized.</span>
+        </div>
+        <nav class="flex items-center gap-gutter-lg text-label-md text-on-surface-variant" aria-label="Footer">
+          <a href="#features" class="hover:text-primary transition-colors">Features</a>
+          <a href="../login/Login.html" class="hover:text-primary transition-colors">Login</a>
+          <a href="../signup/SignUp.html" class="hover:text-primary transition-colors">Sign Up</a>
+        </nav>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const importance = document.getElementById('importance-section');
+      if (!importance) return;
+
+      function updateScrollFocus() {
+        const rect = importance.getBoundingClientRect();
+        const inView = window.scrollY > 140 && rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.18;
+        document.body.classList.toggle('importance-focused', inView);
+      }
+
+      window.addEventListener('scroll', updateScrollFocus, { passive: true });
+      updateScrollFocus();
+    })();
+
+    (function () {
+      const el = document.getElementById('typewriter-target');
+      if (!el) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const fullText = el.getAttribute('data-text') || el.textContent.trim();
+      el.textContent = '';
+      let index = 0;
+      function typeNext() {
+        if (index < fullText.length) {
+          index += 1;
+          el.textContent = fullText.slice(0, index);
+          window.setTimeout(typeNext, 55);
+        }
+      }
+      window.setTimeout(typeNext, 160);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,16 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>MedVault - Sign Up</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — MedVault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#69B9FF',
+        'on-primary': '#001D33',
+        'primary-container': '#003354',
+        'on-primary-container': '#CEE5FF',
+        'secondary': '#AAB8C8',
+        'on-secondary': '#080E19',
+        'surface': '#080E19',
+        'surface-container-low': '#0C1524',
+        'surface-container': '#111E30',
+        'surface-container-high': '#16263D',
+        'surface-container-highest': '#1C304D',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#AAB8C8',
+        'outline': '#718096',
+        'outline-variant': '#1E304A',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#281800',
+        'error': '#F87171',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .neu-card { box-shadow: 0 18px 40px rgba(3, 7, 14, 0.72), inset 0 1px 0 rgba(105, 185, 255, 0.1); }
+    .neu-input { box-shadow: inset 0 2px 6px rgba(3, 7, 14, 0.75); }
+    .neu-btn-primary { box-shadow: 0 8px 22px rgba(105, 185, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
-<body>
-    <h1>Create MedVault Account</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Sign Up</button>
-    </form>
-    <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col justify-center items-center px-gutter-md py-gutter-xl">
+    <div class="w-full max-w-lg flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <a href="{% url 'landing' %}" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="48" height="48" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#111E30" stroke="#1E304A" stroke-width="1.5"></rect>
+            <path d="M10 15C10 13.3431 11.3431 12 13 12H19.1716C19.702 12 20.2107 12.2107 20.5858 12.5858L22.4142 14.4142C22.7893 14.7893 23.298 15 23.8284 15H31C32.6569 15 34 16.3431 34 18V29C34 30.6569 32.6569 32 31 32H13C11.3431 32 10 30.6569 10 29V15Z" fill="#0C1524" stroke="#69B9FF" stroke-width="1.6"></path>
+            <rect x="18" y="21" width="8" height="7" rx="1.8" fill="#69B9FF"></rect>
+            <path d="M20 21V19.5C20 18.3954 20.8954 17.5 22 17.5C23.1046 17.5 24 18.3954 24 19.5V21" stroke="#69B9FF" stroke-width="1.6" stroke-linecap="round"></path>
+            <circle cx="22" cy="24.5" r="1" fill="#080E19"></circle>
+          </svg>
+        </a>
+        <h1 class="font-headline text-headline-lg text-on-surface">Create Patient Account</h1>
+        <p class="text-body-md text-on-surface-variant">Your Health Records. Securely Organized.</p>
+      </div>
+
+      <!-- Signup Card -->
+      <main class="neu-card rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        {% if form.errors %}
+        <div id="signup-error" role="alert" class="rounded bg-surface-container-low border border-error/50 px-gutter-md py-gutter-sm flex items-start gap-gutter-sm text-error text-body-md">
+          <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div>
+            {% for error in form.non_field_errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+            {% for field in form %}
+              {% for error in field.errors %}
+                <p>{{ field.label }}: {{ error }}</p>
+              {% endfor %}
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <form id="signup-form" method="post" class="flex flex-col gap-gutter-md">
+          {% csrf_token %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Full Name</span>
+              <input id="signup-name" name="full_name" type="text" value="{{ form.full_name.value|default:'' }}" placeholder="Elena Vance" required class="neu-input w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Username</span>
+              <input id="signup-username" name="username" type="text" value="{{ form.username.value|default:'' }}" placeholder="elena.vance" required class="neu-input w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Email Address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-md text-outline text-title-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="signup-email" name="email" type="email" inputmode="email" value="{{ form.email.value|default:'' }}" placeholder="elena.vance@medvault.io" class="neu-input w-full rounded bg-surface-container-low border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Age</span>
+              <input id="signup-age" name="age" type="number" min="1" max="130" value="{{ form.age.value|default:'' }}" placeholder="34" required class="neu-input w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface-variant">Blood Group</span>
+              <select id="signup-blood" name="blood_group" class="neu-input w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="O+" {% if form.blood_group.value == 'O+' %}selected{% endif %}>O+</option>
+                <option value="O-" {% if form.blood_group.value == 'O-' %}selected{% endif %}>O-</option>
+                <option value="A+" {% if form.blood_group.value == 'A+' %}selected{% endif %}>A+</option>
+                <option value="A-" {% if form.blood_group.value == 'A-' %}selected{% endif %}>A-</option>
+                <option value="B+" {% if form.blood_group.value == 'B+' %}selected{% endif %}>B+</option>
+                <option value="B-" {% if form.blood_group.value == 'B-' %}selected{% endif %}>B-</option>
+                <option value="AB+" {% if form.blood_group.value == 'AB+' %}selected{% endif %}>AB+</option>
+                <option value="AB-" {% if form.blood_group.value == 'AB-' %}selected{% endif %}>AB-</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="signup-password" class="font-label text-label-md text-on-surface-variant">Password</label>
+              <div class="relative flex items-center">
+                <input id="signup-password" name="password1" type="password" autocomplete="new-password" placeholder="Create password" required class="neu-input w-full rounded bg-surface-container-low border border-outline-variant pl-gutter-md pr-10 py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" id="toggle-signup-pw" aria-label="Show password" class="absolute right-gutter-sm p-gutter-xs text-on-surface-variant hover:text-primary">
+                  <span id="toggle-signup-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="signup-confirm" class="font-label text-label-md text-on-surface-variant">Confirm Password</label>
+              <input id="signup-confirm" name="password2" type="password" autocomplete="new-password" placeholder="Confirm password" required class="neu-input w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+          </div>
+
+          <button type="submit" class="neu-btn-primary mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span>Sign Up</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-outline-variant text-center text-body-md text-on-surface-variant">
+          Already have an account?
+          <a href="{% url 'login' %}" class="text-primary font-medium hover:underline ml-gutter-xs">Login</a>
+        </div>
+      </main>
+
+      <div class="text-center">
+        <a href="{% url 'landing' %}" class="inline-flex items-center gap-gutter-xs text-label-md text-outline hover:text-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          Back to MedVault Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const pw = document.getElementById('signup-password');
+      const confirmPw = document.getElementById('signup-confirm');
+      const toggleBtn = document.getElementById('toggle-signup-pw');
+      const toggleIcon = document.getElementById('toggle-signup-icon');
+
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = pw.type === 'password';
+        pw.type = isHidden ? 'text' : 'password';
+        confirmPw.type = isHidden ? 'text' : 'password';
+        toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+      });
+    })();
+  </script>
 </body>
 </html>

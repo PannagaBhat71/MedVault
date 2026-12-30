@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — MedVault</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#69B9FF',
+        'on-primary': '#001D33',
+        'primary-container': '#003354',
+        'on-primary-container': '#CEE5FF',
+        'secondary': '#AAB8C8',
+        'on-secondary': '#080E19',
+        'surface': '#080E19',
+        'surface-container-low': '#0C1524',
+        'surface-container': '#111E30',
+        'surface-container-high': '#16263D',
+        'surface-container-highest': '#1C304D',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#AAB8C8',
+        'outline': '#718096',
+        'outline-variant': '#1E304A',
+        'success': '#34D399',
+        'on-success': '#052E16',
+        'warning': '#FBBF24',
+        'on-warning': '#281800',
+        'error': '#F87171',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .neu-card { box-shadow: 0 12px 28px rgba(3, 7, 14, 0.65), inset 0 1px 0 rgba(105, 185, 255, 0.08); }
+    .neu-inset { box-shadow: inset 0 2px 6px rgba(3, 7, 14, 0.75); }
+    .neu-btn-primary { box-shadow: 0 8px 20px rgba(105, 185, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+    .neu-modal { box-shadow: 0 24px 48px rgba(2, 6, 12, 0.88), inset 0 1px 0 rgba(105, 185, 255, 0.12); }
+    dialog::backdrop { background: rgba(4, 8, 15, 0.78); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Desktop Left Sidebar (Exact Shell Parity with Dashboard) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 shrink-0 min-h-[1024px] bg-surface-container border-r border-outline-variant p-gutter-lg justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../landing/Landing.html" class="flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="#0C1524" stroke="#1E304A" stroke-width="1.5"></rect>
+            <path d="M10 15C10 13.3431 11.3431 12 13 12H19.1716C19.702 12 20.2107 12.2107 20.5858 12.5858L22.4142 14.4142C22.7893 14.7893 23.298 15 23.8284 15H31C32.6569 15 34 16.3431 34 18V29C34 30.6569 32.6569 32 31 32H13C11.3431 32 10 30.6569 10 29V15Z" fill="#111E30" stroke="#69B9FF" stroke-width="1.6"></path>
+            <rect x="18" y="21" width="8" height="7" rx="1.8" fill="#69B9FF"></rect>
+            <path d="M20 21V19.5C20 18.3954 20.8954 17.5 22 17.5C23.1046 17.5 24 18.3954 24 19.5V21" stroke="#69B9FF" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+          <div>
+            <span class="font-headline text-title-lg text-on-surface block leading-tight">MedVault</span>
+            <span class="text-label-sm text-on-surface-variant block">Record Locker</span>
+          </div>
+        </a>
+
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Sidebar Navigation">
+          <a href="../dashboard/PatientDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../dashboard/PatientDashboard.html#documents-section" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_open</span>
+            <span>My Documents</span>
+          </a>
+          <a href="../dashboard/PatientDashboard.html#documents-section" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+            <span>Upload Document</span>
+          </a>
+          <a href="PatientProfile.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-primary border border-primary/30 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span>My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-outline-variant">
+        <a href="../login/Login.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-error font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-surface-container/95 border-b border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" class="lg:hidden p-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface lg:hidden">MedVault</span>
+          <p class="hidden lg:block text-body-md text-on-surface-variant">
+            Patient Locker <span class="text-outline mx-gutter-xs">/</span> <span class="text-on-surface font-medium">My Profile</span>
+          </p>
+        </div>
+
+        <div class="relative">
+          <button type="button" id="profile-dropdown-btn" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-gutter-sm p-gutter-xs pr-gutter-sm rounded-full bg-surface-container-low border border-outline-variant hover:border-primary/40 transition-colors">
+            <span id="header-avatar" class="w-9 h-9 rounded-full bg-primary-container text-primary font-label text-label-lg flex items-center justify-center border border-primary/30">EV</span>
+            <span class="hidden sm:flex flex-col text-left">
+              <span id="header-name" class="text-label-lg text-on-surface leading-tight">Elena Vance</span>
+              <span class="text-label-sm text-on-surface-variant leading-tight">Patient Account</span>
+            </span>
+            <span class="material-symbols-outlined text-on-surface-variant text-title-md" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="profile-dropdown-menu" hidden class="neu-card absolute right-0 mt-gutter-sm w-48 rounded-md bg-surface-container border border-outline-variant py-gutter-xs z-30">
+            <a href="../dashboard/PatientDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-on-surface hover:bg-surface-container-high hover:text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              Dashboard
+            </a>
+            <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-error">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              Logout
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Profile Content -->
+      <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+        <div id="profile-toast" hidden role="status" class="rounded-md bg-surface-container border border-success/40 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md neu-card">
+          <div class="flex items-center gap-gutter-sm text-success">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <span class="text-body-md text-on-surface">Patient profile updated successfully.</span>
+          </div>
+        </div>
+
+        <!-- Main Profile Card -->
+        <section class="neu-card rounded-xl bg-surface-container border border-outline-variant p-gutter-xl flex flex-col sm:flex-row items-center sm:items-start justify-between gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row items-center gap-gutter-lg text-center sm:text-left">
+            <div id="profile-avatar" class="w-24 h-24 rounded-full bg-primary-container border-2 border-primary/40 flex items-center justify-center font-headline text-headline-lg text-primary shrink-0">
+              EV
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="profile-display-name" class="font-headline text-headline-lg text-on-surface">Elena Vance</h1>
+              <p class="text-body-md text-primary font-medium">Patient Account</p>
+              <p id="profile-display-email" class="text-body-md text-on-surface-variant">elena.vance@medvault.io</p>
+            </div>
+          </div>
+
+          <button type="button" id="open-edit-profile" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="neu-btn-primary inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-lg">Edit Profile</span>
+          </button>
+        </section>
+
+        <!-- Patient Information Cards -->
+        <section aria-label="Patient Information" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="neu-card rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">badge</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Personal Details</h2>
+            </header>
+            <dl class="grid grid-cols-1 gap-gutter-md">
+              <div class="neu-inset rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+                <dt class="text-label-md text-on-surface-variant">Full Name</dt>
+                <dd id="info-name" class="text-body-lg text-on-surface font-medium mt-gutter-xs">Elena Vance</dd>
+              </div>
+              <div class="neu-inset rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+                <dt class="text-label-md text-on-surface-variant">Email Address</dt>
+                <dd id="info-email" class="text-body-lg text-on-surface font-medium mt-gutter-xs">elena.vance@medvault.io</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="neu-card rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">medical_information</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Patient Profile Summary</h2>
+            </header>
+            <dl class="grid grid-cols-2 gap-gutter-md">
+              <div class="neu-inset rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+                <dt class="text-label-md text-on-surface-variant">Age</dt>
+                <dd id="info-age" class="text-body-lg text-on-surface font-medium tabular-nums mt-gutter-xs">34 years</dd>
+              </div>
+              <div class="neu-inset rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm">
+                <dt class="text-label-md text-on-surface-variant">Blood Group</dt>
+                <dd id="info-blood" class="text-body-lg text-primary font-semibold mt-gutter-xs">O+</dd>
+              </div>
+              <div class="neu-inset rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm col-span-2">
+                <dt class="text-label-md text-on-surface-variant">Account Status</dt>
+                <dd class="inline-flex items-center gap-gutter-sm text-body-md text-on-surface font-medium mt-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                  Active Patient Vault
+                </dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <dialog id="edit-profile-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="edit-profile-title" class="neu-modal w-full max-w-lg rounded-lg bg-surface-container border border-outline-variant text-on-surface p-0 overflow-hidden">
+    <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline-variant">
+      <div>
+        <h2 id="edit-profile-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Edit Patient Profile</h2>
+        <p class="text-label-md text-on-surface-variant" data-design-text-token="label-md">Update your personal details and blood group</p>
+      </div>
+      <button type="button" id="close-edit-modal" aria-label="Close dialog" class="w-9 h-9 rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="edit-profile-form" class="p-gutter-lg flex flex-col gap-gutter-md" novalidate>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant">Full Name</span>
+        <input id="edit-name" type="text" value="Elena Vance" required class="neu-inset w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-variant">Email Address</span>
+        <input id="edit-email" type="email" value="elena.vance@medvault.io" required class="neu-inset w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+      </label>
+
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant">Age</span>
+          <input id="edit-age" type="number" min="1" max="120" value="34" required class="neu-inset w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface-variant">Blood Group</span>
+          <select id="edit-blood" class="neu-inset w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <option value="O+" selected>O+</option>
+            <option value="O-">O-</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+        <button type="button" id="cancel-edit-btn" class="px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-lg">Cancel</button>
+        <button type="submit" class="neu-btn-primary px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg">Save Changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('edit-profile-modal');
+      const profileBtn = document.getElementById('profile-dropdown-btn');
+      const profileMenu = document.getElementById('profile-dropdown-menu');
+
+      profileBtn.addEventListener('click', function () {
+        const open = profileMenu.hidden;
+        profileMenu.hidden = !open;
+        profileBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      document.getElementById('open-edit-profile').addEventListener('click', () => modal.showModal());
+      document.getElementById('close-edit-modal').addEventListener('click', () => modal.close());
+      document.getElementById('cancel-edit-btn').addEventListener('click', () => modal.close());
+
+      document.getElementById('edit-profile-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('edit-name').value.trim();
+        const email = document.getElementById('edit-email').value.trim();
+        const age = document.getElementById('edit-age').value.trim();
+        const blood = document.getElementById('edit-blood').value;
+        if (!name || !email || !age) return;
+
+        const initials = name.split(' ').map(p => p[0]).join('').slice(0, 2).toUpperCase();
+        document.getElementById('profile-avatar').textContent = initials;
+        document.getElementById('header-avatar').textContent = initials;
+        document.getElementById('profile-display-name').textContent = name;
+        document.getElementById('header-name').textContent = name;
+        document.getElementById('profile-display-email').textContent = email;
+        document.getElementById('info-name').textContent = name;
+        document.getElementById('info-email').textContent = email;
+        document.getElementById('info-age').textContent = `${age} years`;
+        document.getElementById('info-blood').textContent = blood;
+
+        modal.close();
+        document.getElementById('profile-toast').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
