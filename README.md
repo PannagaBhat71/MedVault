@@ -92,7 +92,7 @@ MedVault/
 
 ### 2. Clone the Repository
 ```powershell
-git clone https://github.com/<your-username>/MedVault.git
+git clone https://github.com/PannagaBhat71/MedVault.git
 cd MedVault
 ```
 
