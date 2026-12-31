@@ -1,9 +1,13 @@
+import json
+import urllib.error
+import urllib.request
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from accounts.models import PatientProfile
 from .models import MedicalDocument
 from .forms import MedicalDocumentForm
-from django.http import FileResponse
+from django.http import FileResponse, JsonResponse
 
 
 def landing(request):
@@ -65,3 +69,72 @@ def toggle_document_status(request, pk):
 def download_document(request, pk):
     doc = get_object_or_404(MedicalDocument, pk=pk, owner=request.user)
     return FileResponse(doc.file.open('rb'), as_attachment=False, filename=doc.file.name.split('/')[-1])
+
+
+def _ask_groq(user_message, vault_context):
+    """Call Groq's chat completions API with a strict non-diagnostic system prompt."""
+    system_prompt = (
+        "You are MedVault Assistant, a helpful medical record organizer and terminology helper. "
+        "You help patients understand general medical terms, organize prescriptions/lab reports/scans, "
+        "and distinguish current vs. outdated records. "
+        "IMPORTANT: Never provide medical diagnoses, clinical interpretations, or treatment/dosage advice. "
+        "Always advise consulting a qualified doctor for medical decisions. Keep replies concise.\n"
+        f"User's vault summary: {vault_context}"
+    )
+    payload = json.dumps({
+        'model': 'llama-3.1-8b-instant',
+        'messages': [
+            {'role': 'system', 'content': system_prompt},
+            {'role': 'user', 'content': user_message},
+        ],
+        'temperature': 0.4,
+        'max_tokens': 400,
+    }).encode('utf-8')
+
+    req = urllib.request.Request(
+        'https://api.groq.com/openai/v1/chat/completions',
+        data=payload,
+        headers={
+            'Authorization': f'Bearer {settings.GROQ_API_KEY}',
+            'Content-Type': 'application/json',
+            'User-Agent': 'MedVault/1.0',
+        },
+        method='POST',
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode('utf-8'))
+    return data['choices'][0]['message']['content'].strip()
+
+
+@login_required
+def chatbot_api(request):
+    if request.method != 'POST':
+        return JsonResponse({'error': 'Method not allowed'}, status=405)
+
+    try:
+        body = json.loads(request.body.decode('utf-8'))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return JsonResponse({'error': 'Invalid JSON payload'}, status=400)
+
+    message = (body.get('message') or '').strip()
+    if not message:
+        return JsonResponse({'error': 'Message cannot be empty'}, status=400)
+
+    if not settings.GROQ_API_KEY:
+        return JsonResponse({'error': 'Groq API key is not configured'}, status=503)
+
+    docs = MedicalDocument.objects.filter(owner=request.user)[:10]
+    if docs:
+        vault_context = '; '.join(
+            f"{d.title} ({d.get_category_display()}, {'Current' if d.is_current else 'Outdated'})"
+            for d in docs
+        )
+    else:
+        vault_context = 'No documents uploaded yet.'
+
+    try:
+        reply = _ask_groq(message, vault_context)
+    except (urllib.error.URLError, KeyError, IndexError, TimeoutError):
+        return JsonResponse({'error': 'Unable to reach Groq assistant right now.'}, status=502)
+
+    return JsonResponse({'reply': reply})

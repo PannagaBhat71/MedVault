@@ -1,4 +1,6 @@
+import json
 import tempfile
+from unittest.mock import patch
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.contrib.auth.models import User
@@ -75,4 +77,32 @@ class DocumentTests(TestCase):
         doc.refresh_from_db()
         self.assertTrue(doc.is_current)
 
-# Create your tests here.
+    def test_chatbot_requires_login(self):
+        resp = self.client.post(
+            reverse('chatbot_api'),
+            data=json.dumps({'message': 'Hello'}),
+            content_type='application/json',
+        )
+        self.assertEqual(resp.status_code, 302)
+
+    def test_chatbot_rejects_empty_message(self):
+        self.client.force_login(self.user_a)
+        resp = self.client.post(
+            reverse('chatbot_api'),
+            data=json.dumps({'message': '   '}),
+            content_type='application/json',
+        )
+        self.assertEqual(resp.status_code, 400)
+
+    @override_settings(GROQ_API_KEY='test-key')
+    @patch('document.views._ask_groq', return_value='CBC stands for Complete Blood Count.')
+    def test_chatbot_returns_reply(self, mock_groq):
+        self.client.force_login(self.user_a)
+        resp = self.client.post(
+            reverse('chatbot_api'),
+            data=json.dumps({'message': 'What is CBC?'}),
+            content_type='application/json',
+        )
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json()['reply'], 'CBC stands for Complete Blood Count.')
+        mock_groq.assert_called_once()

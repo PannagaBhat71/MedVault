@@ -568,5 +568,96 @@ globalThis.tailwind.config = {
       }
     })();
   </script>
+
+  <!-- Floating MedVault Assistant Chat Widget -->
+  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3">
+    <div id="chat-panel" hidden class="neu-modal w-80 sm:w-96 rounded-xl bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+      <header class="px-4 py-3 bg-surface-container-low border-b border-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">smart_toy</span>
+          <div>
+            <p class="font-title text-label-lg text-on-surface leading-tight">MedVault Assistant</p>
+            <p class="text-label-sm text-on-surface-variant leading-tight">Record organizer (non-diagnostic)</p>
+          </div>
+        </div>
+        <button type="button" id="close-chat-btn" aria-label="Close assistant" class="text-on-surface-variant hover:text-primary p-1">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="chat-messages" class="p-4 h-72 overflow-y-auto flex flex-col gap-3 text-body-md bg-surface">
+        <div class="rounded-lg bg-surface-container border border-outline-variant px-3 py-2 text-on-surface-variant self-start max-w-[85%]">
+          Hi! I can help explain medical terms or organize your records. I don't provide medical diagnoses.
+        </div>
+      </div>
+
+      <form id="chat-form" class="p-3 border-t border-outline-variant bg-surface-container-low flex items-center gap-2">
+        <input id="chat-input" type="text" placeholder="Ask about a report or term..." autocomplete="off" required class="neu-inset flex-1 rounded bg-surface-container border border-outline-variant px-3 py-2 text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary">
+        <button type="submit" id="chat-send-btn" aria-label="Send message" class="neu-btn-primary px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" id="toggle-chat-btn" aria-label="Open MedVault Assistant" class="neu-btn-primary w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center transition-transform hover:scale-105">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      const panel = document.getElementById('chat-panel');
+      const toggleBtn = document.getElementById('toggle-chat-btn');
+      const closeBtn = document.getElementById('close-chat-btn');
+      const form = document.getElementById('chat-form');
+      const input = document.getElementById('chat-input');
+      const messages = document.getElementById('chat-messages');
+      const sendBtn = document.getElementById('chat-send-btn');
+
+      toggleBtn.addEventListener('click', () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) input.focus();
+      });
+      closeBtn.addEventListener('click', () => { panel.hidden = true; });
+
+      function appendBubble(text, isUser) {
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'rounded-lg bg-primary text-on-primary px-3 py-2 self-end max-w-[85%] font-medium'
+          : 'rounded-lg bg-surface-container border border-outline-variant px-3 py-2 text-on-surface-variant self-start max-w-[85%] whitespace-pre-wrap';
+        div.textContent = text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+        return div;
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        appendBubble(text, true);
+        input.value = '';
+        sendBtn.disabled = true;
+        const thinking = appendBubble('Thinking...', false);
+
+        try {
+          const resp = await fetch("{% url 'chatbot_api' %}", {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({ message: text })
+          });
+          const data = await resp.json();
+          thinking.textContent = resp.ok ? data.reply : (data.error || 'Something went wrong.');
+        } catch (err) {
+          thinking.textContent = 'Network error. Please try again.';
+        } finally {
+          sendBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

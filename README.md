@@ -72,6 +72,10 @@ MedVault/
 │   ├── dashboard/
 │   └── profile/
 ├── media/                        # User-uploaded medical files (organized by %Y/%m/)
+├── .gitignore                    # Excludes .env, .venv, db.sqlite3, media, and staticfiles
+├── build.sh                      # Render build script (install, collectstatic, migrate)
+├── render.yaml                   # Render 1-click Blueprint (Web Service + Postgres)
+├── requirements.txt              # Python dependencies
 ├── LICENSE
 ├── manage.py
 └── README.md
@@ -83,37 +87,64 @@ MedVault/
 
 ### 1. Prerequisites
 - Python 3.11+ installed
-- Git (optional, if cloning)
+- Git installed
+- A free Groq API key from [console.groq.com](https://console.groq.com) (optional, for the MedVault Assistant chatbot)
 
-### 2. Create & Activate a Virtual Environment
+### 2. Clone the Repository
 ```powershell
+git clone https://github.com/<your-username>/MedVault.git
 cd MedVault
+```
+
+### 3. Create & Activate a Virtual Environment
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 *(On macOS/Linux: `source .venv/bin/activate`)*
 
-### 3. Install Dependencies
+### 4. Install Dependencies
 ```powershell
-pip install django
+pip install -r requirements.txt
 ```
 
-### 4. Apply Database Migrations & Create Admin User
+### 5. Configure Your API Key (`.env`) — Never Push Secrets!
+Create a `.env` file in the `MedVault/` root directory:
+```env
+GROQ_API_KEY=your_groq_api_key_here
+```
+> **Security Rule:** Never hardcode API keys in Python/HTML files or push `.env` to GitHub. `.gitignore` automatically blocks `.env`, `.venv/`, `db.sqlite3`, and `media/` from being committed. If a key is ever exposed publicly, revoke and regenerate it immediately in the Groq Console.
+
+### 6. Apply Database Migrations & Create Admin User
 ```powershell
 python manage.py migrate
 python manage.py createsuperuser
 ```
 
-### 5. Run the Development Server
+### 7. Run the Development Server
 ```powershell
 python manage.py runserver
 ```
 Open your browser at `http://127.0.0.1:8000/` (and `http://127.0.0.1:8000/admin/` for Django Admin).
 
-### 6. Run the Automated Test Suite
+### 8. Run the Automated Test Suite
 ```powershell
 python manage.py test
 ```
+
+---
+
+## Deploying on Render (1-Click Blueprint)
+
+1. Push your code to GitHub (`.gitignore` ensures `.env` stays local):
+   ```powershell
+   git add .
+   git commit -m "Deploy MedVault"
+   git push origin main
+   ```
+2. In the **Render Dashboard**, click **New + → Blueprint** and select your `MedVault` repository.
+3. Render reads `render.yaml` to provision PostgreSQL (`medvault-db`) and the web service automatically, and prompts you once for `GROQ_API_KEY`.
+4. *(Optional)* Set up a free 10-minute `GET` ping to `https://<your-app>.onrender.com/healthz/` (e.g., via UptimeRobot) to prevent free-tier spin-down delays.
 
 ---
 
