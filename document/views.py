@@ -97,7 +97,8 @@ def _ask_groq(user_message, vault_context):
         headers={
             'Authorization': f'Bearer {settings.GROQ_API_KEY}',
             'Content-Type': 'application/json',
-            'User-Agent': 'MedVault/1.0',
+            'Accept': 'application/json',
+            'User-Agent': 'curl/8.0.1',
         },
         method='POST',
     )
@@ -134,6 +135,13 @@ def chatbot_api(request):
 
     try:
         reply = _ask_groq(message, vault_context)
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode('utf-8', errors='ignore')
+        try:
+            err_msg = json.loads(detail).get('error', {}).get('message') or detail
+        except json.JSONDecodeError:
+            err_msg = detail or f'HTTP {exc.code}'
+        return JsonResponse({'error': f'Groq API error ({exc.code}): {err_msg}'}, status=502)
     except (urllib.error.URLError, KeyError, IndexError, TimeoutError):
         return JsonResponse({'error': 'Unable to reach Groq assistant right now.'}, status=502)
 
