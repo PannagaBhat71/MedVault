@@ -81,30 +81,47 @@ def _ask_groq(user_message, vault_context):
         "Always advise consulting a qualified doctor for medical decisions. Keep replies concise.\n"
         f"User's vault summary: {vault_context}"
     )
-    payload = json.dumps({
-        'model': 'llama-3.1-8b-instant',
-        'messages': [
-            {'role': 'system', 'content': system_prompt},
-            {'role': 'user', 'content': user_message},
-        ],
-        'temperature': 0.4,
-        'max_tokens': 400,
-    }).encode('utf-8')
 
-    req = urllib.request.Request(
-        'https://api.groq.com/openai/v1/chat/completions',
-        data=payload,
-        headers={
-            'Authorization': f'Bearer {settings.GROQ_API_KEY}',
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'User-Agent': 'curl/8.0.1',
-        },
-        method='POST',
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode('utf-8'))
-    return data['choices'][0]['message']['content'].strip()
+    candidate_models = [
+        'llama-3.3-70b-versatile',
+        'llama-3.1-8b-instant',
+        'openai/gpt-oss-20b',
+    ]
+    last_http_error = None
+
+    for model_name in candidate_models:
+        payload = json.dumps({
+            'model': model_name,
+            'messages': [
+                {'role': 'system', 'content': system_prompt},
+                {'role': 'user', 'content': user_message},
+            ],
+            'temperature': 0.4,
+            'max_tokens': 400,
+        }).encode('utf-8')
+
+        req = urllib.request.Request(
+            'https://api.groq.com/openai/v1/chat/completions',
+            data=payload,
+            headers={
+                'Authorization': f'Bearer {settings.GROQ_API_KEY}',
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'User-Agent': 'curl/8.0.1',
+            },
+            method='POST',
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode('utf-8'))
+            return data['choices'][0]['message']['content'].strip()
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                last_http_error = exc
+                continue
+            raise
+
+    raise last_http_error
 
 
 @login_required
@@ -142,7 +159,7 @@ def chatbot_api(request):
         except json.JSONDecodeError:
             err_msg = detail or f'HTTP {exc.code}'
         return JsonResponse({'error': f'Groq API error ({exc.code}): {err_msg}'}, status=502)
-    except (urllib.error.URLError, KeyError, IndexError, TimeoutError):
-        return JsonResponse({'error': 'Unable to reach Groq assistant right now.'}, status=502)
+    except (urllib.error.URLError, KeyError, IndexError, TimeoutError) as exc:
+        return JsonResponse({'error': f'Unable to reach Groq assistant: {exc}'}, status=502)
 
     return JsonResponse({'reply': reply})
